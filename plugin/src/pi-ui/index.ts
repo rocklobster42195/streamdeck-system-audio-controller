@@ -1,20 +1,16 @@
 // Entry of the property inspector bundle (ui/pi.js): the kit's components. The same page runs as
 // the short PI and, with "?window", as the settings window (the kit's src/pi/window.ts): sections
 // with class "pi-win" show only there.
-import { definePiComponents, initChoiceOptions, initConditionalVisibility, initSettingsWindow, sd, settingsWindowShown, translateDom } from "@rocklobster42195/streamdeck-kit/pi";
+import { definePiComponents, initChoiceOptions, initConditionalVisibility, initSettingsWindow, LOOK_ICONS, sd, settingsWindowShown, translateDom } from "@rocklobster42195/streamdeck-kit/pi";
 import { SacDuckPeers } from "./duck-peers";
-import { mdiCardTextOutline, mdiEqualizer, mdiFormatAlignLeft, mdiFormatAlignRight, mdiChartBar, mdiChartDonut, mdiCircleSlice3, mdiGauge, mdiHorseshoe, mdiRepeat, mdiShuffle, mdiSkipNext, mdiSkipPrevious, mdiVolumeMedium, mdiVolumeMinus, mdiVolumeOff, mdiVolumePlus } from "@mdi/js";
+import { mdiCardTextOutline, mdiEqualizer, mdiFormatAlignLeft, mdiFormatAlignRight, mdiRepeat, mdiShuffle, mdiSkipNext, mdiSkipPrevious, mdiVolumeMedium, mdiVolumeMinus, mdiVolumeOff, mdiVolumePlus } from "@mdi/js";
 
 /** MDI paths for <pi-choice data-options='[{"icon":"…"}]'> tiles. */
 const CHOICE_ICONS: Record<string, string> = {
-    digital: mdiChartBar,
-    classic: mdiGauge,
-    ring: mdiChartDonut,
-    pie: mdiCircleSlice3,
-    open: mdiHorseshoe,
-    gaugeRing: mdiChartDonut,
-    gaugePie: mdiCircleSlice3,
-    gaugeOpen: mdiHorseshoe,
+    ...LOOK_ICONS,
+    gaugeRing: LOOK_ICONS.ring,
+    gaugePie: LOOK_ICONS.pie,
+    gaugeOpen: LOOK_ICONS.open,
     next: mdiSkipNext,
     previous: mdiSkipPrevious,
     shuffle: mdiShuffle,

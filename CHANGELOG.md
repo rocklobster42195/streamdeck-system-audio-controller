@@ -10,6 +10,9 @@ All notable changes to SA-C (System Audio Controller) are documented here.
 - **Fixed: A new cover's colour reached the Panorama late: the colour fade took four seconds instead of one (kit 0.1.0-alpha.23).**
 - **Fixed: a dial in a shared Panorama stayed black** after its plugin (or another one in the row) restarted, until the plugin leading the row restarted too (kit 0.1.0-alpha.7).
 
+### Changed
+- **New symbols for choosing the look** of the Output and App dials: two rows of LEDs with their peaks for Digital, a VU meter for Classic, and the open ring as in the other plugins of the family (it is called "Open ring" everywhere now, no longer "Horseshoe").
+
 ### Added
 - **The Output dial shows its device's kind** (headphones, speakers, a monitor's speakers) as an icon in the middle of the Ring, Pie and Open ring, as the App dial shows its app.
 - **Play/Pause key: double tap = next, triple tap = previous** (switch it on in the key's settings; the tap speed is adjustable). A single tap then waits a moment before it plays or pauses; with it off the key reacts at once.
@@ -25,7 +28,7 @@ All notable changes to SA-C (System Audio Controller) are documented here.
 - **Music on your PC for other plugins' keys:** Windows' media sessions (Spotify, a browser tab, Media Player …) are players on deckbus (`players`), with title, artist, position and cover (made square, without black bars, at most 300 px: Stream Deck stretches pictures to the key, so a YouTube picture looked squashed). Sonos Controller's and Music Assistant Controller's media keys can play/pause, skip, seek and set the volume of them (the volume is the app's volume in Windows' mixer). On by default; the global setting `othersMayControlPlayers` switches it off.
 - **A closed app stays a player:** after you quit Spotify (or another app with music), its player stays on deckbus as closed (also after a restart), so a key bound to it keeps it; **Play starts the app and plays** (Store apps by their app id, programs by their file).
 - The helper compiles with the C# compiler directly (instead of Add-Type), so it can use Windows' media sessions; on Windows before 1809 it runs without them.
-- **Horseshoe** as a fifth look on the Output and App dials: the volume on a ring open at the bottom (from the kit, as in Home Assistant Controller and Sonos Controller).
+- **Open ring** as a fifth look on the Output and App dials: the volume on a ring open at the bottom (from the kit, as in Home Assistant Controller and Sonos Controller).
 - **Keys in the family look** (the kit's key style, as in Music Assistant Controller and Home Assistant Controller): large icons, bold names; the default output device is "on" with a tinted plate and frame. A press that can't do anything (app closed, device gone) shows the kit's alert instead of Stream Deck's. With a Stream Deck title on a key, SA-C draws no name of its own (they would overlap).
 - **Panorama behind the Output and App dials** (from the kit): one effect for the whole row of dials, also across Music Assistant Controller's, X-Air Controller's and Home Assistant Controller's dials, chosen in the settings window with a tick per dial; only text and meters get a dark backing.
 - **Short settings panels with a settings window** on the Output and App dials (as in the family): step, Panorama and Other plugins are in the window behind "More settings …".

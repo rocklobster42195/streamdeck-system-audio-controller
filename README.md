@@ -50,7 +50,7 @@ The volume of your default output device (the one Windows plays through right no
 
 - **Digital**: LED bars for left and right with peak hold, a dBFS scale, and the volume as a slim bar underneath.
 - **Classic**: two analog VU meters, like on an old tape deck.
-- **Ring**, **Pie** and **Horseshoe** (a ring open at the bottom): just the volume, no meter.
+- **Ring**, **Pie** and **Open ring** (a ring open at the bottom): just the volume, no meter.
 
 SA-C measures the level only while a dial that shows it is visible, or while another plugin uses it.
 
@@ -66,7 +66,7 @@ One app's volume, like in the Windows volume mixer: Spotify, Firefox, Discord, a
 | Push / tap | Mute / unmute the app |
 
 - The app's volume is relative to the output volume: 100 % means "as loud as the output".
-- The display has the same five looks as the Output dial, with the app's icon next to its name (in the circle for Ring, Pie and Horseshoe); the meter shows only this app's sound.
+- The display has the same five looks as the Output dial, with the app's icon next to its name (in the circle for Ring, Pie and Open ring); the meter shows only this app's sound.
 - While the app is closed, the dial turns **grey** with its icon and last volume, and waits. It comes back when the app plays again.
 - Apps with several audio streams (browsers) are changed together.
 
