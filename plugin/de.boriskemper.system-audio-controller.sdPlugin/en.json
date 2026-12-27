@@ -101,6 +101,8 @@
 			"style_open": "Open ring",
 			"title": "Name",
 			"title_placeholder": "The device's or app's name",
+			"dial_background": "Background",
+			"dial_background_hint": "Transparent: the touch strip's own background shows through. If the dial takes part in the Panorama, the effect is drawn over it.",
 			"dial_controls": "Dial",
 			"dial_step": "Per step",
 			"app": "App",

@@ -33,6 +33,14 @@
     <pi-range setting="step" min="1" max="10" step="1" default="2" unit=" %" label="pi.dial_step"></pi-range>
   </pi-section>
 
+  <pi-section class="pi-win" title="pi.dial_background" data-show-when="style=digital,ring,pie,open" data-show-default="digital">
+    <pi-choice setting="stripBackground" default="black" columns="2" data-options='[
+      {"value":"black","label":"kit.key_background_black"},
+      {"value":"transparent","label":"kit.key_background_transparent"}
+    ]'></pi-choice>
+    <div class="pi-hint pi-padded" data-i18n="pi.dial_background_hint"></div>
+  </pi-section>
+
   <pi-panorama class="pi-win"></pi-panorama>
 
   <pi-section class="pi-win" title="pi.duck">

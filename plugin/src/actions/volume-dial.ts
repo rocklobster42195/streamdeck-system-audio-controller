@@ -19,6 +19,8 @@ import { panorama, panoramaRows } from "../bus/sac-bus";
 
 export type VolumeDialSettings = {
     style?: OutputStyle;
+    /** "transparent": the touch strip's own background shows through. */
+    stripBackground?: "black" | "transparent";
     /** Percent per dial tick. */
     step?: number;
     /** Own name on the display. */
@@ -134,19 +136,21 @@ export abstract class VolumeDial<S extends VolumeDialSettings> extends Singleton
     private image(inst: Instance<S>): string {
         const t = (k: string) => streamDeck.i18n.t(k);
         const state = systemAudio.state;
-        if (state === "unsupported") return renderOutputMessage("unsupported", t("key.unsupported"), t("key.unsupported_hint"));
-        if (state === "failed") return renderOutputMessage("failed", t("key.failed"), t("key.failed_hint"));
-        if (state === "starting") return renderOutputMessage("starting", t("key.starting"), t("key.starting_hint"));
+        const transparent = inst.settings.stripBackground === "transparent" && inst.settings.style !== "classic";
+        if (state === "unsupported") return renderOutputMessage("unsupported", t("key.unsupported"), t("key.unsupported_hint"), transparent);
+        if (state === "failed") return renderOutputMessage("failed", t("key.failed"), t("key.failed_hint"), transparent);
+        if (state === "starting") return renderOutputMessage("starting", t("key.starting"), t("key.starting_hint"), transparent);
         const target = this.target(inst.settings);
         if ("message" in target) {
-            if (target.message === "choose") return renderOutputMessage("choose", t("key.choose_app"), t("key.choose_app_hint"));
-            return renderOutputMessage("no-device", t("key.no_device"), t("key.no_device_hint"));
+            if (target.message === "choose") return renderOutputMessage("choose", t("key.choose_app"), t("key.choose_app_hint"), transparent);
+            return renderOutputMessage("no-device", t("key.no_device"), t("key.no_device_hint"), transparent);
         }
         // The row's Panorama behind the dial; none on a dial that doesn't take part
         const id = inst.action.id;
         const background = panoramaRows.effectOf(id) && panoramaRows.isMember(id) && panorama.isActive(id) ? panorama.renderSlice(id) : undefined;
         return renderOutputStrip({
             background,
+            transparent,
             name: inst.settings.title?.trim() || target.name,
             volume: target.volume,
             muted: target.muted,

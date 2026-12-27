@@ -101,6 +101,8 @@
 			"style_open": "Offener Ring",
 			"title": "Name",
 			"title_placeholder": "Der Name des Geräts oder der App",
+			"dial_background": "Hintergrund",
+			"dial_background_hint": "Transparent: Der eigene Hintergrund des Touchstrips scheint durch. Macht das Dial im Panorama mit, liegt der Effekt darüber.",
 			"dial_controls": "Dial",
 			"dial_step": "Pro Schritt",
 			"app": "App",

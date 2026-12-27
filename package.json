@@ -21,6 +21,7 @@
         "sim:players": "node tools/sd-sim/players.mjs",
         "sim:call": "node tools/sd-sim/call.mjs",
         "sim:app-output": "node tools/sd-sim/app-output.mjs sim-out",
+        "sim:transparent": "node tools/sd-sim/transparent.mjs sim-out",
         "readme-gifs": "node tools/sd-sim/readme-gifs.mjs",
         "version:patch": "node tools/bump-version.mjs patch",
         "version:minor": "node tools/bump-version.mjs minor",

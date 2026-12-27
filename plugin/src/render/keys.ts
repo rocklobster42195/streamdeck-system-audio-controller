@@ -2,7 +2,7 @@
 // key (red and crossed out when muted, a small level otherwise), the Device key (the output device
 // with a fitting icon; the default one "on": tinted plate and frame in Cerise) and the App key.
 // A name is left out when the user set a Stream Deck title (it would sit on top of it).
-import { escapeXml, KEY_ICON, KEY_TIERS, keyActiveFrame, keyActivePlate, keyCaption, keyIcon, keyLabel, keyStatusBadge, keySvg, meterBar, wrap } from "@rocklobster42195/streamdeck-kit";
+import { escapeXml, KEY_ICON, KEY_TIERS, keyActiveFrame, keyActivePlate, keyCaption, keyIcon, keyLabel, keyStatusBadge, keySvg, meterBar, noShadow, wrap } from "@rocklobster42195/streamdeck-kit";
 import { mdiApplicationOutline, mdiVolumeOff, mdiHeadphones, mdiMicrophone, mdiMicrophoneOff, mdiMonitorSpeaker, mdiSpeaker, mdiSpeakerMultiple } from "@mdi/js";
 import { ACCENT } from "./output-strip";
 
@@ -15,7 +15,7 @@ const SOFT = "#c8c8cc";
 
 /** A one-channel level bar along the bottom (the louder side), with its peak. */
 function level(levels: number[], peaks: number[] | undefined, y: number): string[] {
-    return meterBar({ x: 16, y, length: SIZE - 32, thickness: 12, levels: [Math.max(...levels)], peaks: peaks?.length ? [Math.max(...peaks)] : undefined, segments: 20 });
+    return [noShadow(meterBar({ x: 16, y, length: SIZE - 32, thickness: 12, levels: [Math.max(...levels)], peaks: peaks?.length ? [Math.max(...peaks)] : undefined, segments: 20 }).join(""))];
 }
 
 export type MicKeyView = {

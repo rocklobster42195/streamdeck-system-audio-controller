@@ -74,6 +74,11 @@ One app's volume, like in the Windows volume mixer: Spotify, Firefox, Discord, a
 
 The dial's settings panel stays short: what it controls and how it looks. **More settings …** opens a bigger settings window with the rest: the step per tick, **Panorama** and **Other plugins**, with a menu to jump between them.
 
+### Transparent backgrounds
+
+- **Dials:** *Background* in the settings window of the Output and App dials. With **Transparent**, the touch strip's own background shows through (Digital, Ring, Pie and Open ring). A Panorama effect is drawn over it.
+- **Keys:** *Background of all keys* in the settings of every key. With **Transparent**, the background picture of your Stream Deck page shows through, and symbols and texts get a soft shadow. Keys filled with a cover or a colour stay as they are.
+
 ### Panorama behind the dials
 
 An effect (particles, matrix rain, Boing ball, Boing globe) can run behind the dials, across all displays of the deck like one picture, also behind the dials of other plugins of the family ([Music Assistant Controller](https://github.com/rocklobster42195/streamdeck-music-assistant-controller), X-Air Controller, Home Assistant Controller). In the settings window under **Panorama**, choose the effect for the whole row of dials, untick the dials that shouldn't show it (the effect runs on behind them), and set its speed or density once for the row. Only the text and the meters get a dark backing, so the effect stays visible around them.

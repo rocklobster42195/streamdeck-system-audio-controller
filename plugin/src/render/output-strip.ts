@@ -28,6 +28,8 @@ export type OutputView = {
     inactive?: boolean;
     /** The Panorama effect's slice behind the dial (SVG fragment), if it shows one. */
     background?: string;
+    /** The touch strip's own background shows through (not in the classic look). */
+    transparent?: boolean;
 };
 
 /** SA-C's colour (Cerise, house palette). */
@@ -57,6 +59,7 @@ export function renderOutputStrip(v: OutputView): string {
         peaks: v.peaks,
         vus: v.vus,
         background: v.background,
+        transparent: v.transparent,
     });
 }
 
@@ -71,6 +74,6 @@ const MESSAGE_ICONS: Record<MessageKind, string> = {
 };
 
 /** Not ready: starting, failed, no output device, not on Windows, no app chosen. */
-export function renderOutputMessage(kind: MessageKind, label: string, hint: string): string {
-    return renderLevelMessage(MESSAGE_ICONS[kind], kind === "failed" ? MUTED : INK_GREY, label, hint);
+export function renderOutputMessage(kind: MessageKind, label: string, hint: string, transparent = false): string {
+    return renderLevelMessage(MESSAGE_ICONS[kind], kind === "failed" ? MUTED : INK_GREY, label, hint, transparent);
 }

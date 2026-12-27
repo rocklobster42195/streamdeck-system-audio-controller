@@ -11,9 +11,12 @@ All notable changes to SA-C (System Audio Controller) are documented here.
 - **Fixed: a dial in a shared Panorama stayed black** after its plugin (or another one in the row) restarted, until the plugin leading the row restarted too (kit 0.1.0-alpha.7).
 
 ### Changed
+- **A press that fails looks the same on every key:** a red disc that shrinks into the corner (the family's feedback, from the kit), now also on the App Mute, Output Device and App Output keys.
 - **New symbols for choosing the look** of the Output and App dials: two rows of LEDs with their peaks for Digital, a VU meter for Classic, and the open ring as in the other plugins of the family (it is called "Open ring" everywhere now, no longer "Horseshoe").
 
 ### Added
+- **Transparent background for the dials** (settings window of the Output and App dials, Background): the touch strip's own background shows through in the Digital, Ring, Pie and Open ring looks. A Panorama effect is drawn over it; Classic keeps its dark case.
+- **Transparent background for the keys** ("Background of all keys" in the settings of every key): the background picture of your Stream Deck page shows through, and symbols and texts get a soft shadow. One choice for all keys of the plugin; black stays the default. Keys filled with a cover or a colour (muted) stay as they are.
 - **The Output dial shows its device's kind** (headphones, speakers, a monitor's speakers) as an icon in the middle of the Ring, Pie and Open ring, as the App dial shows its app.
 - **Play/Pause key: double tap = next, triple tap = previous** (switch it on in the key's settings; the tap speed is adjustable). A single tap then waits a moment before it plays or pauses; with it off the key reacts at once.
 - **Diagnostics in the settings window:** a collapsed field at the end with the end of the plugin's log (warnings and errors marked, a filter), a small copy icon at the top right that copies a report (versions of the plugin, Stream Deck and the other plugins, then the log; tokens, passwords and e-mail addresses hidden), "Show log file" (opens the file manager) and "Report an issue" (copies the report and opens the issue page).

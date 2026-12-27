@@ -3,7 +3,7 @@
 // while one is set). Subclasses draw the ready state and react to a press.
 import streamDeck, { type DidReceiveSettingsEvent, type KeyAction, type KeyDownEvent, SingletonAction, type TitleParametersDidChangeEvent, type WillAppearEvent, type WillDisappearEvent } from "@elgato/streamdeck";
 import type { JsonObject } from "@elgato/utils";
-import { isFeedbackPlaying, KEY_BG, playFeedback, type FeedbackKind } from "@rocklobster42195/streamdeck-kit";
+import { FeedbackPainter, type FeedbackKind } from "@rocklobster42195/streamdeck-kit";
 import { systemAudio } from "../audio/system-audio";
 import { renderKeyMessage } from "../render/keys";
 
@@ -12,6 +12,8 @@ export type KeyInstance<S extends JsonObject> = {
     action: KeyAction<S>;
     settings: S;
     lastImage?: string;
+    /** The way to the deck, with the press feedback and the keys' background (black or transparent). */
+    painter: FeedbackPainter;
     /** The title the user typed in Stream Deck (drawn over the key). */
     title?: string;
 };
@@ -37,14 +39,19 @@ export abstract class AudioKey<S extends JsonObject> extends SingletonAction<S> 
 
     override onWillAppear(ev: WillAppearEvent<S>): void {
         if (!ev.action.isKey()) return;
-        const inst: KeyInstance<S> = { id: ev.action.id, action: ev.action, settings: ev.payload.settings };
-        this.instances.set(ev.action.id, inst);
+        const { action } = ev;
+        this.instances.get(action.id)?.painter.dispose();
+        const inst: KeyInstance<S> = { id: action.id, action, settings: ev.payload.settings, painter: new FeedbackPainter((image) => action.setImage(image)) };
+        this.instances.set(action.id, inst);
         this.changed(inst);
     }
 
     override onWillDisappear(ev: WillDisappearEvent<S>): void {
         const inst = this.instances.get(ev.action.id);
-        if (inst) this.disappeared(inst);
+        if (inst) {
+            this.disappeared(inst);
+            inst.painter.dispose();
+        }
         this.instances.delete(ev.action.id);
     }
 
@@ -67,15 +74,10 @@ export abstract class AudioKey<S extends JsonObject> extends SingletonAction<S> 
         return inst.title ? undefined : name;
     }
 
-    /** The kit's feedback (check or alert) on the key; it redraws itself when it ends. */
+    /** The kit's feedback (check or alert) on the key. */
     protected feedback(inst: KeyInstance<S>, kind: FeedbackKind): void {
-        playFeedback(inst.id, inst.action, kind, {
-            background: KEY_BG,
-            restore: () => {
-                inst.lastImage = undefined;
-                this.render(inst);
-            },
-        });
+        if (kind === "ok") inst.painter.ok();
+        else inst.painter.alert();
     }
 
     override onKeyDown(ev: KeyDownEvent<S>): void {
@@ -84,12 +86,10 @@ export abstract class AudioKey<S extends JsonObject> extends SingletonAction<S> 
     }
 
     protected render(inst: KeyInstance<S>): void {
-        // The feedback owns the key while it plays
-        if (isFeedbackPlaying(inst.id)) return;
         const image = this.imageOrMessage(inst);
         if (image === inst.lastImage) return;
         inst.lastImage = image;
-        void inst.action.setImage(image).catch((e) => streamDeck.logger.warn(`[${this.key}] setImage failed`, e));
+        inst.painter.draw(image);
     }
 
     private imageOrMessage(inst: KeyInstance<S>): string {

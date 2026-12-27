@@ -1,5 +1,5 @@
 import streamDeck from "@elgato/streamdeck";
-import { configureCoverCache, coverResizer, setKitLogger } from "@rocklobster42195/streamdeck-kit";
+import { configureCoverCache, coverResizer, setKeyBackground, setKitLogger } from "@rocklobster42195/streamdeck-kit";
 import { AppDial } from "./actions/app-dial";
 import { AppKey } from "./actions/app-key";
 import { DeviceKey } from "./actions/device-key";
@@ -33,8 +33,11 @@ streamDeck.actions.registerAction(new TrackDial());
 initPiBridge();
 trackSacActions();
 initDuckPermissions();
+const readKeyBackground = (settings: { keyBackground?: string }) => setKeyBackground(settings.keyBackground);
+streamDeck.settings.onDidReceiveGlobalSettings<{ keyBackground?: string }>((ev) => readKeyBackground(ev.settings));
 
 await streamDeck.connect();
+readKeyBackground(await streamDeck.settings.getGlobalSettings<{ keyBackground?: string }>());
 systemAudio.start();
 await loadDuckPermissions();
 // deckbus: offer the computer's levels to other plugins (works without it if the bus can't start)
